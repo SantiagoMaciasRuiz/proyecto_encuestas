@@ -1,0 +1,5 @@
+componente,componente_legible,min,max,rango,entropia_ej,diversidad_dj,peso_wj,interpretacion
+score_conocimiento,Conocimiento,0.0,65.38461538461539,65.38461538461539,0.9726393039511594,0.027360696048840616,0.13355657177468477,Mayor peso = mayor capacidad discriminante entre comunas (más información útil para priorizar).
+score_vulnerabilidad_invertida,Vulnerabilidad invertida,25.342465753424662,82.83582089552239,57.49335514209773,0.9580988110406509,0.041901188959349134,0.20453350823766833,Mayor peso = mayor capacidad discriminante entre comunas (más información útil para priorizar).
+score_preparacion,Preparación,0.0,31.25,31.25,0.9465248038119852,0.05347519618801477,0.26103005073778107,Mayor peso = mayor capacidad discriminante entre comunas (más información útil para priorizar).
+score_comunicacion,Comunicación,50.0,100.0,50.0,0.9178748592532854,0.08212514074671462,0.40087986924986585,Mayor peso = mayor capacidad discriminante entre comunas (más información útil para priorizar).

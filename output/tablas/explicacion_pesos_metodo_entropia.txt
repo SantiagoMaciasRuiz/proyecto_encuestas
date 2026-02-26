@@ -1,0 +1,7 @@
+Metodo de ponderacion: entropia de Shannon aplicada sobre componentes normalizados por comuna.
+Paso 1: normalizar cada componente j en [0,1] con z_ij=(x_ij-min_j)/(max_j-min_j).
+Paso 2: calcular p_ij=z_ij/sum_i(z_ij).
+Paso 3: entropia E_j=-k*sum_i(p_ij*ln(p_ij)), con k=1/ln(n).
+Paso 4: diversidad D_j=1-E_j.
+Paso 5: peso w_j=D_j/sum_j(D_j).
+Interpretacion: si un componente varia mas entre comunas, su D_j es mayor y recibe mayor peso por aportar mas informacion discriminante.

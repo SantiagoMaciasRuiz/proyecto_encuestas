@@ -11,17 +11,11 @@ def clean_text(x):
     s = re.sub(r"\s+", " ", s).strip()
     return s
 
-# Catálogo de temas (edítalo libremente)
 TEMAS = {
-    "capacitacion_simulacros": [r"capacit", r"taller", r"charla", r"simulacr", r"pedagog"],
-    "alertas_monitoreo": [r"alerta", r"sirena", r"monitore", r"temprana", r"sensor"],
-    "comunicacion": [r"comunic", r"difus", r"redes", r"whatsapp", r"radio", r"tv"],
-    "visitas_recorridos": [r"salida de campo", r"visita", r"recorrido", r"inspeccion", r"salidas de campo"],
-    "infraestructura_mitigacion": [r"muro", r"obra", r"canal", r"drenaje", r"alcantar", r"talud", r"estabiliz"],
-    "quebradas_inundaciones": [r"quebrada", r"inunda", r"creciente", r"rio"],
-    "residuos_limpieza": [r"basura", r"escombro", r"limpieza", r"residuo"],
-    "organizacion_comunitaria": [r"jac", r"lider", r"organiza", r"comite", r"mesa"],
-    "prevencion_autoproteccion": [r"evacu", r"ruta", r"punto de encuentro", r"autoprotec"],
+    "capacitacion": [r"capacit", r"taller", r"charla", r"simulacr", r"pedagog", r"sensibil"],
+    "infraestructura": [r"muro", r"obra", r"canal", r"drenaje", r"alcantar", r"talud", r"estabiliz", r"quebrada", r"inunda", r"reforest"],
+    "comunicacion": [r"comunic", r"difus", r"redes", r"whatsapp", r"radio", r"tv", r"alerta", r"sirena", r"monitore"],
+    "participacion": [r"jac", r"lider", r"organiza", r"comite", r"mesa", r"particip", r"comunidad", r"brigad"],
 }
 
 def tag_temas(text):
@@ -42,12 +36,15 @@ def main():
     col_comuna = "comuna_corregimiento"
     col_sug = "que_sugerencias_tiene_para_mejorar_la_gestion_del_riesgo_de_desastres_en_su_comunidad"
     col_acc = "que_acciones_cree_que_deberian_tomar_las_autoridades_y_la_comunidad_para_mejorar_la_preparacion_ante_desastres"
+    col_apoyo = "especifique_el_tipo_de_apoyo"
 
-    for c in [col_sug, col_acc]:
+    for c in [col_sug, col_acc, col_apoyo]:
         if c not in df.columns:
             df[c] = ""
 
-    df["temas_texto"] = (df[col_sug].fillna("") + " " + df[col_acc].fillna("")).apply(tag_temas)
+    df["temas_texto"] = (
+        df[col_sug].fillna("") + " " + df[col_acc].fillna("") + " " + df[col_apoyo].fillna("")
+    ).apply(tag_temas)
 
     temas = df[[col_comuna, "temas_texto"]].explode("temas_texto")
     temas = temas.dropna(subset=["temas_texto"])
